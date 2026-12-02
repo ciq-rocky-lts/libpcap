@@ -1,7 +1,7 @@
 Name:     libpcap
 Epoch:    14
 Version:  1.10.0
-Release:  4.1%{?dist}
+Release:  4.2%{?dist}
 Summary:  A system-independent interface for user-level packet capture
 License:  BSD with advertising
 URL:      https://www.tcpdump.org/
@@ -26,6 +26,8 @@ Patch0003:      0003-pcap-linux-apparently-ctc-interfaces-on-s390-has-eth.patch
 Patch0004:      0004-covscan-rhel9.patch
 # CVE-2026-0799
 Patch5: libpcap-1.10.0-CVE-2026-0799.patch
+# CVE-2026-6554
+Patch6: libpcap-1.10.0-CVE-2026-6554.patch
 
 %description
 Libpcap provides a portable framework for low-level network
@@ -95,6 +97,9 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/libpcap.a
 %{_mandir}/man5/pcap*.5*
 
 %changelog
+* Wed Nov 18 2026 pmp <packager@ciq.com> - 14:1.10.0-4.2
+- Fix CVE-2026-6554
+
 * Thu Nov 12 2026 pmp <packager@ciq.com> - 14:1.10.0-4.1
 - Fix CVE-2026-0799
 
